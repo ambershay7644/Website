@@ -237,20 +237,55 @@
   /** Home section for recurring weekly dog walks */
   function weeklySection(h, biz) {
     if (!h.weeklyTitle) return "";
+    var hasPrice = !!h.weeklyPrice;
+    // Hearts and the paw are drawn as shapes, so phones cannot swap them for emoji
+    var heart =
+      '<svg class="weekly-heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21s-9.5-6.2-9.5-12.6C2.5 4.6 5 2.5 7.6 2.5c1.8 0 3.4 1 4.4 2.6 1-1.6 2.6-2.6 4.4-2.6 2.6 0 5.1 2.1 5.1 5.9C21.5 14.8 12 21 12 21z"/></svg>';
+    var paw =
+      '<svg class="weekly-paw" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="7.5" cy="14" rx="3" ry="4"/><ellipse cx="13.5" cy="8" rx="3" ry="4.3"/><ellipse cx="20.5" cy="8" rx="3" ry="4.3"/><ellipse cx="26" cy="14.5" rx="2.9" ry="3.9"/><path d="M16.8 15.5c-4.3 0-8.3 4.6-8.3 8.3 0 2.5 1.9 3.8 4 3.8 1.7 0 2.8-.7 4.3-.7s2.6.7 4.3.7c2.1 0 4-1.3 4-3.8 0-3.7-4-8.3-8.3-8.3z"/></svg>';
     var bullets = (h.weeklyBullets || [])
       .map(function (b) {
-        return "<li>" + esc(b) + "</li>";
+        return hasPrice ? "<li>" + heart + "<span>" + esc(b) + "</span></li>" : "<li>" + esc(b) + "</li>";
       })
       .join("");
-    var price = h.weeklyPrice
-      ? '<p class="weekly-price"><span class="weekly-price-pill"><b>' +
+    var stamp = "";
+    if (hasPrice) {
+      var scallops = "";
+      for (var i = 0; i < 20; i++) {
+        var a = (i / 20) * Math.PI * 2;
+        scallops +=
+          '<circle cx="' +
+          (100 + Math.cos(a) * 82).toFixed(1) +
+          '" cy="' +
+          (100 + Math.sin(a) * 82).toFixed(1) +
+          '" r="14.5"/>';
+      }
+      stamp =
+        '<p class="weekly-stamp"><svg class="weekly-stamp-shape" viewBox="0 0 200 200" aria-hidden="true"><g fill="#ffffff">' +
+        scallops +
+        '<circle cx="100" cy="100" r="84"/></g><circle cx="100" cy="100" r="74" fill="none" stroke="#c4a8e8" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/></svg>' +
+        '<span class="weekly-stamp-text">' +
+        (h.weeklyPriceTop ? "<small>" + esc(h.weeklyPriceTop) + "</small> " : "") +
+        "<b>" +
         esc(h.weeklyPrice) +
         "</b>" +
-        (h.weeklyPriceUnit ? "<span>" + esc(h.weeklyPriceUnit) + "</span>" : "") +
-        "</span>" +
-        (h.weeklyPriceNote ? "<small>" + esc(h.weeklyPriceNote) + "</small>" : "") +
-        "</p>"
-      : "";
+        (h.weeklyPriceUnit ? " <small>" + esc(h.weeklyPriceUnit) + "</small>" : "") +
+        paw +
+        "</span></p>";
+    }
+    var list =
+      '<ul class="' +
+      (hasPrice ? "weekly-list weekly-points" : "checklist weekly-list") +
+      '">' +
+      bullets +
+      "</ul>";
+    var body = hasPrice
+      ? '<div class="weekly-stamp-row">' +
+        stamp +
+        list +
+        "</div>" +
+        (h.weeklyPriceNote ? '<p class="weekly-note">' + esc(h.weeklyPriceNote) + "</p>" : "")
+      : list;
     var textBtn =
       biz.smsHref && h.weeklyCtaText
         ? '<a class="btn btn-secondary" href="' +
@@ -268,10 +303,8 @@
       '</h2><p class="lead" style="margin:0.75rem auto 0">' +
       esc(h.weeklyLead) +
       "</p>" +
-      price +
-      '<ul class="checklist weekly-list">' +
-      bullets +
-      '</ul><div class="btn-row" style="justify-content:center">' +
+      body +
+      '<div class="btn-row" style="justify-content:center">' +
       '<a class="btn btn-primary" href="contact.html">' +
       esc(h.weeklyCta || "Ask about weekly walks") +
       "</a>" +

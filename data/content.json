@@ -123,7 +123,8 @@
     "weeklyTitle": "Weekly dog walks while you're at work",
     "weeklyLead": "Long day at work? Put your dog on a regular walk schedule and come home to a happy, relaxed pup.",
     "weeklyPrice": "$25",
-    "weeklyPriceUnit": "per 30-minute walk",
+    "weeklyPriceTop": "30 minutes",
+    "weeklyPriceUnit": "per walk",
     "weeklyPriceNote": "+$5 per extra pet",
     "weeklyBullets": [
       "The same walker every time: me!",

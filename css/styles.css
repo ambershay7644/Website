@@ -4705,56 +4705,120 @@ body[data-page="contact"] .cta-band.book-steps .btn-primary {
   }
 }
 
-/* —— Weekly walks: price —— */
-.weekly-price {
+/* —— Weekly walks: price stamp —— */
+.weekly-stamp-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  margin: 1.75rem auto 0.5rem;
+}
+
+.weekly-stamp {
+  position: relative;
+  flex: none;
+  width: 190px;
+  height: 190px;
+  margin: 0;
+  transform: rotate(-7deg);
+  filter: drop-shadow(0 10px 18px rgba(24, 10, 48, 0.4));
+}
+
+.weekly-stamp-shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.weekly-stamp-text {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.45rem;
-  margin: 1.25rem auto 0.25rem;
-}
-
-.weekly-price-pill {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: baseline;
   justify-content: center;
-  gap: 0.1rem 0.55rem;
-  padding: 0.5rem 1.4rem;
-  border-radius: 999px;
-  background: #ffffff;
   color: var(--purple-deep);
-  box-shadow: 0 6px 18px rgba(31, 14, 60, 0.28);
+  text-align: center;
 }
 
-.weekly-price-pill b {
-  font-size: 2rem;
-  line-height: 1.1;
+.weekly-stamp-text small {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--purple);
+}
+
+.weekly-stamp-text b {
+  font-family: var(--font-display);
+  font-size: 4rem;
   font-weight: 700;
+  line-height: 0.95;
+  margin: 0.1rem 0 0.15rem;
 }
 
-.weekly-price-pill span {
-  font-size: 1.05rem;
-  font-weight: 600;
+.weekly-paw {
+  width: 20px;
+  height: 20px;
+  margin-top: 0.2rem;
+  fill: var(--purple-soft);
 }
 
-.weekly-price small {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--text);
+.weekly-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-body[data-page="home"] #weekly-walks .weekly-price small {
+.weekly-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  margin: 0 0 0.7rem;
+}
+
+.weekly-points li:last-child {
+  margin-bottom: 0;
+}
+
+.weekly-heart {
+  flex: none;
+  width: 16px;
+  height: 15px;
+  margin-top: 0.4rem;
+  fill: var(--purple);
+}
+
+.weekly-note {
+  margin: 1.1rem 0 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+body[data-page="home"] #weekly-walks .weekly-heart {
+  fill: #e3d2fb;
+}
+
+body[data-page="home"] #weekly-walks .weekly-note {
   color: #f1e8fd;
 }
 
-@media (max-width: 380px) {
-  .weekly-price-pill {
-    padding: 0.5rem 1.1rem;
-    border-radius: 1.4rem;
+@media (max-width: 700px) {
+  .weekly-stamp-row {
+    flex-direction: column;
+    gap: 1.6rem;
   }
 
-  .weekly-price-pill b {
-    font-size: 1.8rem;
+  .weekly-stamp {
+    width: 172px;
+    height: 172px;
+  }
+
+  .weekly-stamp-text b {
+    font-size: 3.6rem;
   }
 }
