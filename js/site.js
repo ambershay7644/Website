@@ -242,6 +242,15 @@
         return "<li>" + esc(b) + "</li>";
       })
       .join("");
+    var price = h.weeklyPrice
+      ? '<p class="weekly-price"><span class="weekly-price-pill"><b>' +
+        esc(h.weeklyPrice) +
+        "</b>" +
+        (h.weeklyPriceUnit ? "<span>" + esc(h.weeklyPriceUnit) + "</span>" : "") +
+        "</span>" +
+        (h.weeklyPriceNote ? "<small>" + esc(h.weeklyPriceNote) + "</small>" : "") +
+        "</p>"
+      : "";
     var textBtn =
       biz.smsHref && h.weeklyCtaText
         ? '<a class="btn btn-secondary" href="' +
@@ -258,7 +267,9 @@
       esc(h.weeklyTitle) +
       '</h2><p class="lead" style="margin:0.75rem auto 0">' +
       esc(h.weeklyLead) +
-      '</p><ul class="checklist weekly-list">' +
+      "</p>" +
+      price +
+      '<ul class="checklist weekly-list">' +
       bullets +
       '</ul><div class="btn-row" style="justify-content:center">' +
       '<a class="btn btn-primary" href="contact.html">' +

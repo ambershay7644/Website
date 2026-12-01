@@ -4704,3 +4704,57 @@ body[data-page="contact"] .cta-band.book-steps .btn-primary {
     max-width: 260px;
   }
 }
+
+/* —— Weekly walks: price —— */
+.weekly-price {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 1.25rem auto 0.25rem;
+}
+
+.weekly-price-pill {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.1rem 0.55rem;
+  padding: 0.5rem 1.4rem;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--purple-deep);
+  box-shadow: 0 6px 18px rgba(31, 14, 60, 0.28);
+}
+
+.weekly-price-pill b {
+  font-size: 2rem;
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+.weekly-price-pill span {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.weekly-price small {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+body[data-page="home"] #weekly-walks .weekly-price small {
+  color: #f1e8fd;
+}
+
+@media (max-width: 380px) {
+  .weekly-price-pill {
+    padding: 0.5rem 1.1rem;
+    border-radius: 1.4rem;
+  }
+
+  .weekly-price-pill b {
+    font-size: 1.8rem;
+  }
+}
