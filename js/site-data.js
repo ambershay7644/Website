@@ -50,8 +50,8 @@ window.SITE_DATA = {
         "focus": "50% 50%"
       },
       {
-        "src": "assets/band-04.webp",
-        "alt": "Yorkshire terrier lying on the grass",
+        "src": "assets/band-12.webp",
+        "alt": "Megatron the black cat resting on a cat tree",
         "focus": "50% 50%"
       },
       {
