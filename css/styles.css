@@ -5115,3 +5115,67 @@ body[data-page="home"] #weekly-walks .weekly-note {
   }
 }
 /* —— end home top card —— */
+
+/* —— Home: logo in a round scalloped badge —— */
+.hero-card.logo-badge {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+/* a square that may reach 14px past each side of its column, so the badge can be a little larger */
+.logo-badge-inner {
+  position: relative;
+  left: 50%;
+  width: min(calc(100% + 28px), 480px);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+}
+
+.logo-badge-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 14px 22px rgba(74, 44, 122, 0.3));
+}
+
+.logo-badge-edge {
+  fill: var(--purple);
+}
+
+.logo-badge-face {
+  fill: #ffffff;
+}
+
+.logo-badge-dots {
+  fill: none;
+  stroke: var(--lilac);
+  stroke-width: 2;
+  stroke-dasharray: 2 7;
+  stroke-linecap: round;
+}
+
+/* the picture is lifted a little so the drawing, not the empty edge of the file, sits in the middle */
+.hero-card.logo-badge img {
+  position: relative;
+  width: 79% !important;
+  transform: translateY(-5.3%);
+}
+
+/* Phones and tablets (one column): the badge is 28px taller than the old white card.
+   Its margins take those 28px back, so the pet photos start exactly where they did before. */
+@media (max-width: 900px) {
+  .hero-card.logo-badge {
+    margin-top: -8px;
+    margin-bottom: -20px;
+  }
+
+  .logo-badge-inner {
+    width: min(calc(100% + 28px), 409.6px);
+  }
+}
+/* —— end home logo badge —— */

@@ -197,6 +197,29 @@
     );
   }
 
+  /** Round purple badge with a scalloped edge, drawn behind the logo on the home page (shapes only) */
+  function logoBadgeArt() {
+    var scallops = "";
+    for (var i = 0; i < 34; i++) {
+      var a = (i / 34) * Math.PI * 2 - Math.PI / 2;
+      scallops +=
+        '<circle cx="' +
+        (150 + Math.cos(a) * 136).toFixed(1) +
+        '" cy="' +
+        (150 + Math.sin(a) * 136).toFixed(1) +
+        '" r="13"/>';
+    }
+    return (
+      '<svg class="logo-badge-art" viewBox="0 0 300 300" aria-hidden="true" focusable="false">' +
+      '<g class="logo-badge-edge">' +
+      scallops +
+      '<circle cx="150" cy="150" r="138"/></g>' +
+      '<circle class="logo-badge-face" cx="150" cy="150" r="131"/>' +
+      '<circle class="logo-badge-dots" cx="150" cy="150" r="124.5"/>' +
+      "</svg>"
+    );
+  }
+
   /** Slogan ribbon shown right under the top bar on the home page */
   function sloganRibbon(h) {
     if (!h.slogan) return "";
@@ -1015,11 +1038,13 @@
       "</a></div>" +
       heroProof(h, data.reviews) +
       "</div>" +
-      '<div class="hero-card"><img src="' +
+      '<div class="hero-card logo-badge"><div class="logo-badge-inner">' +
+      logoBadgeArt() +
+      '<img src="' +
       esc(biz.logo) +
       '" alt="' +
       esc(biz.name) +
-      '" /></div></div></section>' +
+      '" /></div></div></div></section>' +
       petsBand(h) +
       '<section class="section section-tight" id="services"><div class="container text-center">' +
       '<span class="section-label">' +
