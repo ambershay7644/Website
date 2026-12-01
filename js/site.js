@@ -131,6 +131,72 @@
     );
   }
 
+  /** Drawn icons for the home page top card (shapes, so phones cannot swap them for emoji) */
+  var PROOF_ICONS = {
+    shield:
+      '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2 4 5v6c0 5.2 3.4 9.4 8 11 4.6-1.6 8-5.8 8-11V5zm-1.2 13.6-3.3-3.3 1.4-1.4 1.9 1.9 4.3-4.3 1.4 1.4z"/></svg>',
+    cross: '<svg viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>',
+    paw:
+      '<svg viewBox="0 0 32 32"><ellipse cx="7.5" cy="14" rx="3" ry="4"/><ellipse cx="13.5" cy="8" rx="3" ry="4.3"/><ellipse cx="20.5" cy="8" rx="3" ry="4.3"/><ellipse cx="26" cy="14.5" rx="2.9" ry="3.9"/><path d="M16.8 15.5c-4.3 0-8.3 4.6-8.3 8.3 0 2.5 1.9 3.8 4 3.8 1.7 0 2.8-.7 4.3-.7s2.6.7 4.3.7c2.1 0 4-1.3 4-3.8 0-3.7-4-8.3-8.3-8.3z"/></svg>',
+    heart:
+      '<svg viewBox="0 0 24 22"><path d="M12 21s-9.5-6.2-9.5-12.6C2.5 4.6 5 2.5 7.6 2.5c1.8 0 3.4 1 4.4 2.6 1-1.6 2.6-2.6 4.4-2.6 2.6 0 5.1 2.1 5.1 5.9C21.5 14.8 12 21 12 21z"/></svg>',
+    camera:
+      '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M9 4 7.5 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.5L15 4zm3 5a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></svg>',
+    star:
+      '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.6l-5.9 3.1 1.2-6.6L2.5 9.5l6.6-.9z"/></svg>',
+    quote:
+      '<svg viewBox="0 0 40 30"><path d="M0 30V18C0 8 5 2 15 0l2 4c-5 2-8 5-8 10h8v16zm22 0V18c0-10 5-16 15-18l2 4c-5 2-8 5-8 10h8v16z"/></svg>',
+    chevron:
+      '<svg viewBox="0 0 12 12"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  };
+
+  /** Home top card: the facts on a lavender strip, then one short review on a purple band */
+  function heroProof(h, reviews) {
+    var r = h.heroReview;
+    if (!r || !r.quote) return trustList(h.trust);
+    var facts = (h.trust || [])
+      .map(function (t) {
+        var text = esc(t.text);
+        var num = /^\d+/.exec(String(t.text));
+        var icon = t.icon === "years" && num ? "<b>" + num[0] + "</b>" : PROOF_ICONS[t.icon] || PROOF_ICONS.paw;
+        return (
+          '<li><i aria-hidden="true">' +
+          icon +
+          "</i><span>" +
+          (t.href ? '<a href="' + esc(t.href) + '">' + text + "</a>" : text) +
+          "</span></li>"
+        );
+      })
+      .join("");
+    var n = (reviews || []).length;
+    var more =
+      r.moreLabel && n
+        ? '<a class="hero-review-more" href="#reviews">' +
+          esc(String(r.moreLabel).replace("{count}", n)) +
+          PROOF_ICONS.chevron +
+          "</a>"
+        : "";
+    return (
+      (facts ? '<div class="hero-facts"><ul>' + facts + "</ul></div>" : "") +
+      '<div class="hero-review">' +
+      '<span class="hero-review-stars" role="img" aria-label="Five stars">' +
+      new Array(6).join(PROOF_ICONS.star) +
+      "</span>" +
+      '<span class="hero-review-mark" aria-hidden="true">' +
+      PROOF_ICONS.quote +
+      '</span><span class="hero-review-paw" aria-hidden="true">' +
+      PROOF_ICONS.paw +
+      '</span><p class="hero-review-quote">\u201C' +
+      esc(r.quote) +
+      '\u201D</p><div class="hero-review-foot">' +
+      (r.author
+        ? '<span class="hero-review-name"><i aria-hidden="true">' + PROOF_ICONS.heart + "</i>" + esc(r.author) + "</span>"
+        : "") +
+      more +
+      "</div></div>"
+    );
+  }
+
   /** Slogan ribbon shown right under the top bar on the home page */
   function sloganRibbon(h) {
     if (!h.slogan) return "";
@@ -921,7 +987,9 @@
     root.innerHTML =
       sloganRibbon(h) +
       '<section class="hero"><div class="container hero-grid">' +
-      '<div class="hero-copy">' +
+      '<div class="hero-copy' +
+      (h.heroReview && h.heroReview.quote ? " has-proof" : "") +
+      '">' +
       '<div class="hero-badge">' +
       esc(h.badge) +
       "</div>" +
@@ -945,7 +1013,7 @@
       '<a class="btn btn-secondary" href="services.html">' +
       esc(h.ctaSecondary) +
       "</a></div>" +
-      trustList(h.trust) +
+      heroProof(h, data.reviews) +
       "</div>" +
       '<div class="hero-card"><img src="' +
       esc(biz.logo) +
@@ -999,7 +1067,7 @@
       '</p><div class="process-grid">' +
       processSteps(data.process) +
       "</div></div></section>" +
-      '<section class="section reviews-sec"><div class="container text-center">' +
+      '<section class="section reviews-sec" id="reviews"><div class="container text-center">' +
       '<span class="section-label">' +
       esc(h.reviewsLabel) +
       "</span><h2>" +
@@ -1035,6 +1103,15 @@
         var grid = root.querySelector(".reviews-sec .review-grid");
         if (grid) grid.classList.add("is-all");
         moreBtn.hidden = true;
+      });
+    }
+    // The link under the short review at the top also opens the reviews that phones tuck away
+    var heroMore = root.querySelector(".hero-review-more");
+    if (heroMore) {
+      heroMore.addEventListener("click", function () {
+        var grid = root.querySelector(".reviews-sec .review-grid");
+        if (grid) grid.classList.add("is-all");
+        if (moreBtn) moreBtn.hidden = true;
       });
     }
     wireReveal(root);

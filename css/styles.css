@@ -4822,3 +4822,296 @@ body[data-page="home"] #weekly-walks .weekly-note {
     font-size: 3.6rem;
   }
 }
+
+/* —— Home top card: facts strip + short review (D3 soft flow) —— */
+.hero-copy.has-proof {
+  padding-bottom: 0;
+  overflow: hidden;
+}
+
+#reviews {
+  scroll-margin-top: 90px;
+}
+
+/* the facts: white card, then lavender */
+.hero-facts {
+  position: relative;
+  margin: 2.1rem -2rem 0;
+  padding: 0.75rem 2rem 2.3rem;
+  background: linear-gradient(180deg, #f3ebfc, #e6d9f8);
+}
+
+.hero-facts::before,
+.hero-review::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -9px;
+  height: 10px;
+  background: radial-gradient(circle at 10px 10px, #f3ebfc 9.5px, transparent 10px) 0 0 / 20px 10px repeat-x;
+}
+
+.hero-facts ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.3rem;
+}
+
+.hero-facts li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0;
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--purple-deep);
+  text-align: left;
+}
+
+.hero-facts li:nth-child(n + 3) {
+  border-top: 2px dotted #cdb6ee;
+}
+
+.hero-facts a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hero-facts a:hover,
+.hero-facts a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.hero-facts i {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple-mid), var(--purple-deep));
+  box-shadow: 0 0 0 3px #ffffff;
+  display: grid;
+  place-items: center;
+}
+
+.hero-facts i svg {
+  width: 15px;
+  height: 15px;
+  fill: #ffffff;
+}
+
+.hero-facts i b {
+  font: 700 1.02rem/1 var(--font-display);
+  font-style: normal;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+/* the short review: lavender, then purple */
+.hero-review {
+  position: relative;
+  margin: 0 -2rem;
+  padding: 2.5rem 2rem 1.75rem;
+  text-align: center;
+  background:
+    radial-gradient(70% 85% at 50% 62%, rgba(155, 109, 212, 0.38), transparent 72%),
+    linear-gradient(180deg, var(--purple-deep), var(--purple));
+}
+
+.hero-review::before {
+  background: radial-gradient(circle at 10px 10px, var(--purple-deep) 9.5px, transparent 10px) 0 0 / 20px 10px repeat-x;
+}
+
+.hero-review-stars {
+  position: absolute;
+  top: -21px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  display: inline-flex;
+  gap: 4px;
+  background: #ffffff;
+  border: 1.5px solid #ecd9a0;
+  border-radius: 999px;
+  padding: 8px 18px 7px;
+  box-shadow: 0 5px 14px rgba(40, 20, 74, 0.28);
+}
+
+.hero-review-stars svg {
+  width: 21px;
+  height: 21px;
+  fill: #e6ae1c;
+  animation: hero-star-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+.hero-review-stars svg:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.hero-review-stars svg:nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+.hero-review-stars svg:nth-child(4) {
+  animation-delay: 0.36s;
+}
+
+.hero-review-stars svg:nth-child(5) {
+  animation-delay: 0.48s;
+}
+
+@keyframes hero-star-pop {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-review-stars svg {
+    animation: none;
+  }
+}
+
+.hero-review-mark,
+.hero-review-paw {
+  position: absolute;
+  pointer-events: none;
+}
+
+.hero-review-mark {
+  top: 1.15rem;
+  left: 1.1rem;
+  width: 44px;
+  height: 33px;
+}
+
+.hero-review-paw {
+  top: 0.95rem;
+  right: 0.9rem;
+  width: 42px;
+  height: 42px;
+  transform: rotate(18deg);
+}
+
+.hero-review-mark svg,
+.hero-review-paw svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: rgba(255, 255, 255, 0.12);
+}
+
+.hero-review-quote {
+  position: relative;
+  margin: 0 auto;
+  max-width: 26rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.42rem;
+  line-height: 1.32;
+  color: #ffffff;
+  text-wrap: balance;
+}
+
+.hero-review-foot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-top: 0.9rem;
+}
+
+.hero-review-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 800;
+  font-size: 0.96rem;
+  color: #ffffff;
+}
+
+.hero-review-name i {
+  display: inline-flex;
+}
+
+.hero-review-name svg {
+  width: 13px;
+  height: 12px;
+  fill: #f0c6e4;
+}
+
+.hero-review-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 800;
+  font-size: 0.88rem;
+  color: #ffffff;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  padding: 0.3rem 0.7rem 0.3rem 0.85rem;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.hero-review-more:hover,
+.hero-review-more:focus-visible {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.hero-review-more svg {
+  width: 11px;
+  height: 11px;
+}
+
+@media (max-width: 520px) {
+  .hero-facts ul {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-facts li {
+    padding: 0.5rem 0;
+  }
+
+  .hero-facts li:nth-child(n + 2) {
+    border-top: 2px dotted #cdb6ee;
+  }
+
+  .hero-review {
+    padding-top: 2.35rem;
+    padding-bottom: 1.6rem;
+  }
+
+  .hero-review-quote {
+    font-size: 1.2rem;
+  }
+
+  .hero-review-mark {
+    width: 36px;
+    height: 27px;
+    top: 0.9rem;
+    left: 0.8rem;
+  }
+
+  .hero-review-paw {
+    width: 34px;
+    height: 34px;
+    top: 0.75rem;
+    right: 0.7rem;
+  }
+}
+/* —— end home top card —— */

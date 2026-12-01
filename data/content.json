@@ -105,20 +105,38 @@
     "offer": "In-home pet sitting, dog walking & drop-in visits",
     "trust": [
       {
+        "text": "13 years of pet sitting",
+        "icon": "years"
+      },
+      {
+        "text": "Background checked",
+        "href": "training.html",
+        "icon": "shield"
+      },
+      {
         "text": "Red Cross Cat & Dog First Aid certified",
-        "href": "training.html"
+        "href": "training.html",
+        "icon": "cross"
       },
       {
         "text": "Pet Sitters International member",
-        "href": "training.html"
+        "href": "training.html",
+        "icon": "paw"
       },
       {
-        "text": "Free meet & greet"
+        "text": "Free meet & greet",
+        "icon": "heart"
       },
       {
-        "text": "Daily photo & video updates"
+        "text": "Daily photo & video updates",
+        "icon": "camera"
       }
     ],
+    "heroReview": {
+      "quote": "Amber is wonderful with our dogs. She is very reliable and prompt.",
+      "author": "Gayle S.",
+      "moreLabel": "Read all {count} reviews"
+    },
     "weeklyLabel": "For busy pet parents",
     "weeklyTitle": "Weekly dog walks while you're at work",
     "weeklyLead": "Long day at work? Put your dog on a regular walk schedule and come home to a happy, relaxed pup.",
