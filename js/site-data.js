@@ -466,6 +466,42 @@ window.SITE_DATA = {
       "name": "Ruby",
       "alt": "Ruby up close, tongue curled over the nose",
       "focus": "50% 70%"
+    },
+    {
+      "src": "assets/gallery-38-modelo-christmas-tree.webp",
+      "name": "Modelo",
+      "alt": "Modelo smiling on the couch beside a lit Christmas tree",
+      "focus": "50% 72%"
+    },
+    {
+      "src": "assets/gallery-39-remy-kitchen.webp",
+      "name": "Remy",
+      "alt": "Remy sitting on a kitchen rug, looking up",
+      "focus": "50% 72%"
+    },
+    {
+      "src": "assets/gallery-40-baloo-bed.webp",
+      "name": "Baloo",
+      "alt": "Baloo resting on a bed, head on a pillow",
+      "focus": "50% 60%"
+    },
+    {
+      "src": "assets/gallery-41-kele.webp",
+      "name": "Kele",
+      "alt": "Kele the cat looking up, with long whiskers and tufted ears",
+      "focus": "50% 42%"
+    },
+    {
+      "src": "assets/gallery-42-kele-and-zeus.webp",
+      "name": "Kele and Zeus",
+      "alt": "Kele and Zeus, two cats, resting side by side on a soft bed",
+      "focus": "50% 62%"
+    },
+    {
+      "src": "assets/gallery-43-remy-close-up.webp",
+      "name": "Remy",
+      "alt": "Remy up close, curly face resting on a blanket",
+      "focus": "50% 48%"
     }
   ],
   "ctaPets": [
