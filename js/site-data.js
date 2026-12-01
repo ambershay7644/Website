@@ -45,9 +45,9 @@ window.SITE_DATA = {
         "focus": "50% 10%"
       },
       {
-        "src": "assets/band-03.webp",
-        "alt": "Happy brown dog on the grass",
-        "focus": "60% 55%"
+        "src": "assets/band-09.webp",
+        "alt": "Capone looking back in a sunny backyard",
+        "focus": "50% 50%"
       },
       {
         "src": "assets/band-04.webp",
@@ -60,14 +60,14 @@ window.SITE_DATA = {
         "focus": "45% 60%"
       },
       {
-        "src": "assets/band-06.webp",
-        "alt": "Fluffy brown Pomeranian",
-        "focus": "50% 15%"
+        "src": "assets/band-10.webp",
+        "alt": "Ruby up close, tongue curled over the nose",
+        "focus": "50% 50%"
       },
       {
-        "src": "assets/band-07.webp",
-        "alt": "Dog holding a toy bone",
-        "focus": "50% 45%"
+        "src": "assets/band-03.webp",
+        "alt": "Happy brown dog on the grass",
+        "focus": "60% 55%"
       },
       {
         "src": "assets/band-08.webp",
@@ -442,6 +442,30 @@ window.SITE_DATA = {
       "name": "Rosco",
       "alt": "Rosco tilting his head beside a green toy ball",
       "focus": "50% 42%"
+    },
+    {
+      "src": "assets/gallery-34-capone-rope-toy.webp",
+      "name": "Capone",
+      "alt": "Capone stretched out on a rug with a blue rope toy",
+      "focus": "50% 68%"
+    },
+    {
+      "src": "assets/gallery-35-capone-backyard.webp",
+      "name": "Capone",
+      "alt": "Capone walking across a sunny backyard",
+      "focus": "50% 30%"
+    },
+    {
+      "src": "assets/gallery-36-ruby-cushion.webp",
+      "name": "Ruby",
+      "alt": "Ruby sitting on a big fluffy cushion",
+      "focus": "50% 44%"
+    },
+    {
+      "src": "assets/gallery-37-ruby-tongue.webp",
+      "name": "Ruby",
+      "alt": "Ruby up close, tongue curled over the nose",
+      "focus": "50% 70%"
     }
   ],
   "ctaPets": [

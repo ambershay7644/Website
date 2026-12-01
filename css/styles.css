@@ -5179,3 +5179,12 @@ body[data-page="home"] #weekly-walks .weekly-note {
   }
 }
 /* —— end home logo badge —— */
+
+/* —— Gallery on computers: a last row of two photos sits in the middle —— */
+@media (min-width: 901px) {
+  .gallery-grid > .gallery-tile-photo:nth-last-child(2):nth-child(3n + 1 of .gallery-tile-photo),
+  .gallery-grid > .gallery-tile-photo:nth-last-child(2):nth-child(3n + 1 of .gallery-tile-photo) + .gallery-tile-photo {
+    position: relative;
+    left: calc(50% + 0.5rem);
+  }
+}
