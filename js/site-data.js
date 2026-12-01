@@ -129,8 +129,8 @@ window.SITE_DATA = {
     "weeklyPriceUnit": "per walk",
     "weeklyPriceNote": "+$5 per extra pet",
     "weeklyBullets": [
-      "The same walker every time: me!",
-      "Your dog's walks on the same days each week",
+      "Walks that fit your dog's energy and mood",
+      "A walk schedule that fits your week",
       "A photo update after every walk",
       "Free meet & greet before we start"
     ],
