@@ -5188,3 +5188,16 @@ body[data-page="home"] #weekly-walks .weekly-note {
     left: calc(50% + 0.5rem);
   }
 }
+
+/* —— Gallery: long pet names fit on phones; a lone last photo sits in the middle on tablets —— */
+@media (max-width: 600px) {
+  .gallery-name.gallery-name-long {
+    font-size: min(0.95rem, 3.6vw);
+  }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  .gallery-grid > .gallery-tile-photo:last-child:nth-child(odd of .gallery-tile-photo) {
+    position: relative;
+    left: calc(50% + 0.55rem);
+  }
+}

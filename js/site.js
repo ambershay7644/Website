@@ -1508,7 +1508,7 @@
                 '"' +
                 (item.focus ? ' style="object-position:' + esc(item.focus) + '"' : "") +
                 ' loading="lazy" decoding="async" />' +
-                (item.name ? '<span class="gallery-name">' + esc(item.name) + "</span>" : "") +
+                (item.name ? '<span class="gallery-name' + (item.name.length > 16 ? " gallery-name-long" : "") + '">' + esc(item.name) + "</span>" : "") +
                 "</button>" +
                 (i + 1 === stripAt ? strip : "")
               );

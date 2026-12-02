@@ -500,6 +500,24 @@
       "name": "Remy",
       "alt": "Remy up close, curly face resting on a blanket",
       "focus": "50% 48%"
+    },
+    {
+      "src": "assets/gallery-44-maverick-grass.webp",
+      "name": "Maverick",
+      "alt": "Maverick the boxer lying on the grass with a big smile",
+      "focus": "50% 65%"
+    },
+    {
+      "src": "assets/gallery-45-maverick-and-murph.webp",
+      "name": "Maverick and Murph",
+      "alt": "Maverick and Murph, two boxers, on the lawn with their tongues out",
+      "focus": "50% 64%"
+    },
+    {
+      "src": "assets/gallery-46-murph-deck.webp",
+      "name": "Murph",
+      "alt": "Murph the boxer on a wooden deck, tongue out",
+      "focus": "50% 20%"
     }
   ],
   "ctaPets": [
