@@ -153,7 +153,25 @@ window.SITE_DATA = {
       "Free meet & greet before we start"
     ],
     "weeklyCta": "Ask about weekly walks",
-    "weeklyCtaText": "Text 832-948-2184"
+    "weeklyCtaText": "Text 832-948-2184",
+    "weeklyBookCta": "Book weekly walks",
+    "weeklyBookUrl": "https://app.scritches.io/book/ambers-loving-paws-petcare/services/dog-walking-3rYnEBy",
+    "weeklyAsk": "Have a question first? Ask about weekly walks",
+    "weeklyHowTitle": "How weekly walks work",
+    "weeklySteps": [
+      {
+        "title": "Pick your days",
+        "text": "Choose your weekdays and a morning, midday or evening walk."
+      },
+      {
+        "title": "Send your request",
+        "text": "Book online, and I'll reach out personally to confirm."
+      },
+      {
+        "title": "We meet, then we walk",
+        "text": "After a free meet & greet, your walks repeat every week."
+      }
+    ]
   },
   "about": {
     "label": "About",

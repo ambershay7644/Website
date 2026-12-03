@@ -383,6 +383,40 @@
           esc(h.weeklyCtaText) +
           "</a>"
         : "";
+    // Three short steps, then a button straight to the Dog Walking booking page
+    var steps = h.weeklySteps || [];
+    var how = steps.length
+      ? '<div class="weekly-how"><h3>' +
+        esc(h.weeklyHowTitle || "How weekly walks work") +
+        '</h3><ol class="weekly-steps">' +
+        steps
+          .map(function (s, i) {
+            return (
+              '<li><b aria-hidden="true">' +
+              (i + 1) +
+              "</b><div><strong>" +
+              esc(s.title) +
+              "</strong><span>" +
+              esc(s.text) +
+              "</span></div></li>"
+            );
+          })
+          .join("") +
+        "</ol></div>"
+      : "";
+    var canBook = !!(h.weeklyBookCta && h.weeklyBookUrl);
+    var mainBtn = canBook
+      ? '<a class="btn btn-primary weekly-book" href="' +
+        esc(h.weeklyBookUrl) +
+        '" target="_blank" rel="noopener noreferrer">' +
+        paw +
+        esc(h.weeklyBookCta) +
+        "</a>"
+      : '<a class="btn btn-primary" href="contact.html">' + esc(h.weeklyCta || "Ask about weekly walks") + "</a>";
+    var askLink =
+      canBook && h.weeklyAsk
+        ? '<p class="weekly-ask"><a href="contact.html">' + esc(h.weeklyAsk) + "</a></p>"
+        : "";
     return (
       '<section class="section section-tight" id="weekly-walks"><div class="container"><div class="area-banner weekly-band">' +
       '<span class="section-label">' +
@@ -393,12 +427,13 @@
       esc(h.weeklyLead) +
       "</p>" +
       body +
+      how +
       '<div class="btn-row" style="justify-content:center">' +
-      '<a class="btn btn-primary" href="contact.html">' +
-      esc(h.weeklyCta || "Ask about weekly walks") +
-      "</a>" +
+      mainBtn +
       textBtn +
-      "</div></div></div></section>"
+      "</div>" +
+      askLink +
+      "</div></div></section>"
     );
   }
 
