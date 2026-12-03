@@ -164,8 +164,8 @@ window.SITE_DATA = {
         "text": "Choose your weekdays and a morning, midday or evening walk."
       },
       {
-        "title": "Send your request",
-        "text": "Book online, and I'll reach out personally to confirm."
+        "title": "Get in touch",
+        "text": "Book online, or text or call me, and I'll confirm everything personally."
       },
       {
         "title": "We meet, then we walk",
