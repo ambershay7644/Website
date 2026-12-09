@@ -24,6 +24,10 @@ window.SITE_DATA = {
       {
         "name": "Facebook",
         "url": "https://www.facebook.com/profile.php?id=61593042751251"
+      },
+      {
+        "name": "TikTok",
+        "url": "https://www.tiktok.com/@amberslovingpawspetcare"
       }
     ],
     "textGreeting": "Hi Amber! I found you on your website. "
