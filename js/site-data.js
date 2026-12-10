@@ -139,8 +139,9 @@ window.SITE_DATA = {
       }
     ],
     "heroReview": {
-      "quote": "Amber is wonderful with our dogs. She is very reliable and prompt.",
-      "author": "Gayle S.",
+      "quote": "I can't recommend Amber enough! She was reliable, kept me updated while I was away, and I never had to worry once.",
+      "author": "Arnold H.",
+      "source": "google",
       "moreLabel": "Read all {count} reviews"
     },
     "weeklyLabel": "For busy pet parents",
@@ -735,6 +736,11 @@ window.SITE_DATA = {
     }
   ],
   "reviews": [
+    {
+      "quote": "I can't recommend Amber enough! She watched my two dogs and took amazing care of them. She was reliable, kept me updated while I was away, and I never had to worry once. My dogs were happy, relaxed, and clearly loved her by the time I got back. You can tell she genuinely cares about the animals she watches. I'll definitely be booking her again, and I'd recommend her to anyone looking for a trustworthy dog sitter!",
+      "author": "Arnold H.",
+      "source": "google"
+    },
     {
       "quote": "Amber is wonderful with our dogs. She is very reliable and prompt. It is truly apparent how much she loves animals. She is always great about sending us pictures during her visit and responds quickly to any communication requests. Thank you so much Amber!",
       "author": "Gayle S."

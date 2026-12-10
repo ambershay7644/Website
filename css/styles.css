@@ -5326,3 +5326,115 @@ body[data-page="home"] #weekly-walks .weekly-ask a {
     padding: 0.8rem 0.9rem;
   }
 }
+
+/* —— Google reviews —— a small "Google review" tag, and an optional wide spotlight card above the home reviews —— */
+.review-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: -0.2rem 0 0.7rem;
+  padding: 0.22rem 0.6rem 0.22rem 0.45rem;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #3c4043;
+  font-style: normal;
+  line-height: 1.2;
+  align-self: center;
+  width: max-content;
+}
+.review-source .rv-g {
+  flex: none;
+}
+.hero-review-foot .review-source {
+  margin: 0;
+  border-color: transparent;
+}
+.review-spotlight {
+  position: relative;
+  max-width: 820px;
+  margin: 0 auto 1.75rem;
+  padding: 1.6rem 2rem 1.4rem;
+  text-align: left;
+  border-radius: var(--radius);
+  background: #ffffff;
+  border: 2px solid var(--lavender);
+  box-shadow: var(--shadow);
+}
+.review-spotlight-head {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.8rem;
+}
+.review-spotlight-g {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+.review-spotlight .stars {
+  color: #d4a017;
+  letter-spacing: 0.08em;
+  font-size: 1.05rem;
+  line-height: 1.1;
+}
+.review-spotlight-label {
+  font-weight: 800;
+  color: var(--purple-deep);
+  font-size: 0.95rem;
+}
+.review-spotlight blockquote {
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  font-style: italic;
+  color: var(--text-muted);
+}
+.review-spotlight-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+}
+.review-spotlight cite {
+  font-style: normal;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--purple-deep);
+}
+.review-spotlight-foot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--purple-deep);
+  text-decoration: none;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem 0.35rem 0.9rem;
+}
+.review-spotlight-foot a svg {
+  width: 11px;
+  height: 11px;
+}
+@media (max-width: 600px) {
+  .review-spotlight {
+    padding: 1.3rem 1.2rem 1.2rem;
+  }
+  .review-spotlight blockquote {
+    font-size: 1rem;
+  }
+}
