@@ -595,7 +595,7 @@ window.SITE_DATA = {
         "Evening cuddles and morning potty breaks",
         "Mail brought in, plants watered, garbage taken out"
       ],
-      "image": "assets/service-overnight.webp",
+      "image": "assets/service-english-bulldog.webp",
       "button": "View Availability"
     },
     {
@@ -615,7 +615,7 @@ window.SITE_DATA = {
         "Playtime, plus litter box or habitat care",
         "Medication given if needed"
       ],
-      "image": "assets/service-drop-in.webp",
+      "image": "assets/service-siamese.webp",
       "button": "View Availability"
     },
     {
@@ -634,7 +634,7 @@ window.SITE_DATA = {
         "For high-energy pups and slow-strolling seniors alike",
         "A fun, enriching outing every time"
       ],
-      "image": "assets/service-dog-walking.webp",
+      "image": "assets/service-boxer.webp",
       "button": "View Availability"
     },
     {

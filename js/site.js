@@ -1390,6 +1390,7 @@
   }
 
   function fillServices(data) {
+    var faq = document.getElementById("service-faq-template");
     var p = data.servicesPage;
     var biz = data.business;
     var book = bookAttrs(biz);
@@ -1404,6 +1405,7 @@
       esc(p.lead) +
       "</p></div></section>" +
       servicesList(data, p, biz) +
+      (faq ? faq.innerHTML : "") +
       '<section class="section"><div class="container text-center">' +
       '<span class="section-label">' +
       esc(p.processLabel) +
