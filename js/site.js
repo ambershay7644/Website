@@ -324,6 +324,7 @@
     check();
   }
 
+  var DROP_IN_RATES_LINK = '<div class="weekly-ask"><a href="drop-in-visits.html">See drop-in rates</a></div>';
   var WALK_RATES_LINK = '<p class="weekly-ask"><a href="dog-walking.html">See dog walking rates</a></p>';
 
   /** Home section for recurring weekly dog walks */
@@ -621,6 +622,7 @@
           ? emphasis + "<p>" + esc(desc) + "</p>"
           : "<p>" + esc(desc) + "</p>") +
       btn +
+      (s.id === "dropin" ? DROP_IN_RATES_LINK : "") +
       "</article>"
     );
   }
@@ -744,6 +746,7 @@
           esc(s.button || "View Availability") +
           "</a>" +
           (s.id === "walking" ? WALK_RATES_LINK : "") +
+          (s.id === "dropin" ? DROP_IN_RATES_LINK : "") +
           "</div></div></article>"
         );
       })
@@ -1055,7 +1058,8 @@
             esc(s.priceBadge || s.price) +
             "</b>" +
             (s.priceUnit ? "<span>" + esc(s.priceUnit) + "</span>" : "") +
-            '</span><span class="home-svc-go" aria-hidden="true">›</span></a>'
+            '</span><span class="home-svc-go" aria-hidden="true">›</span></a>' +
+            (s.id === "dropin" ? '<div class="weekly-ask" style="text-align:center;margin:0"><a href="drop-in-visits.html" style="display:inline-block;padding:0.4rem 0.8rem">See drop-in rates</a></div>' : "")
           );
         })
         .join("") +
