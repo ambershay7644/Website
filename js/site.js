@@ -1943,6 +1943,7 @@
       (PAGE === "home"
         ? (data.home && data.home.pageTitle) ||
           biz.name + " | Dog Walking & Pet Sitting"
+        : PAGE === "services" ? document.title
         : PAGE === "training"
           ? "Training & Certificates | " + biz.name
           : PAGE.charAt(0).toUpperCase() + PAGE.slice(1) + " | " + biz.name);
