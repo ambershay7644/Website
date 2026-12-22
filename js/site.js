@@ -324,6 +324,8 @@
     check();
   }
 
+  var WALK_RATES_LINK = '<p class="weekly-ask"><a href="dog-walking.html">See dog walking rates</a></p>';
+
   /** Home section for recurring weekly dog walks */
   function weeklySection(h, biz) {
     if (!h.weeklyTitle) return "";
@@ -428,6 +430,7 @@
       esc(h.weeklyLead) +
       "</p>" +
       body +
+      WALK_RATES_LINK +
       how +
       '<div class="btn-row" style="justify-content:center">' +
       mainBtn +
@@ -739,7 +742,9 @@
           book.target +
           ">" +
           esc(s.button || "View Availability") +
-          "</a></div></div></article>"
+          "</a>" +
+          (s.id === "walking" ? WALK_RATES_LINK : "") +
+          "</div></div></article>"
         );
       })
       .join("");
