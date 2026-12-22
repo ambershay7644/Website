@@ -576,6 +576,7 @@ window.SITE_DATA = {
       ],
       "priceBadge": "Free",
       "image": "assets/service-meet-and-greet.webp",
+      "detailImage": "assets/service-meet-and-greet-dachshund.webp",
       "button": "View Availability"
     },
     {

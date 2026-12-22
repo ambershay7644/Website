@@ -668,6 +668,7 @@
     var items = list
       .map(function (s, i) {
         var open = i === 0;
+        var image = s.detailImage || s.image;
         var pts = (s.points || [])
           .map(function (t) {
             return "<li>" + esc(t) + "</li>";
@@ -688,7 +689,7 @@
           '" aria-controls="svc-body-' +
           esc(s.id) +
           '"><img class="svc-thumb" src="' +
-          esc(s.image) +
+          esc(image) +
           '" alt="" loading="lazy" decoding="async" />' +
           '<span class="svc-head-name">' +
           esc(s.name) +
@@ -707,7 +708,7 @@
           '<div class="svc-body" id="svc-body-' +
           esc(s.id) +
           '"><div class="svc-pic"><img class="svc-photo" src="' +
-          esc(s.image) +
+          esc(image) +
           '" alt="' +
           esc(s.name) +
           '" loading="lazy" decoding="async" /><div class="svc-badge' +
