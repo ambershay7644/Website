@@ -325,6 +325,7 @@
   }
 
   var OVERNIGHT_RATES_LINK = '<div class="weekly-ask"><a href="overnight-pet-sitting.html">See overnight rates</a></div>';
+  var TAXI_RATES_LINK = '<div class="weekly-ask"><a href="pet-transportation.html">See pet taxi rates</a></div>';
   var DAYCARE_RATES_LINK = '<div class="weekly-ask"><a href="in-home-pet-daycare.html">See daycare rates</a></div>';
   var DROP_IN_RATES_LINK = '<div class="weekly-ask"><a href="drop-in-visits.html">See drop-in rates</a></div>';
   var WALK_RATES_LINK = '<p class="weekly-ask"><a href="dog-walking.html">See dog walking rates</a></p>';
@@ -627,6 +628,7 @@
       (s.id === "overnight" ? OVERNIGHT_RATES_LINK : "") +
       (s.id === "dropin" ? DROP_IN_RATES_LINK : "") +
       (s.id === "extended-day" ? DAYCARE_RATES_LINK : "") +
+      (s.id === "taxi" ? TAXI_RATES_LINK : "") +
       (s.id === "walking" ? '<div class="weekly-ask"><a href="dog-walking.html">See dog walking rates</a></div>' : "") +
       "</article>"
     );
@@ -754,6 +756,7 @@
           (s.id === "overnight" ? OVERNIGHT_RATES_LINK : "") +
           (s.id === "dropin" ? DROP_IN_RATES_LINK : "") +
           (s.id === "extended-day" ? DAYCARE_RATES_LINK : "") +
+          (s.id === "taxi" ? TAXI_RATES_LINK : "") +
           "</div></div></article>"
         );
       })
