@@ -3,8 +3,8 @@
   const calculator = document.getElementById('cost');
   const overnight = !!calculator.querySelector('[name="days"]');
   const unit = overnight ? 'day' : 'visit';
-  const unitLabel = overnight ? 'night' : 'visit';
-  const visitRates = { 30: 25, 45: 35, 60: 45 };
+  const unitLabel = overnight ? 'night' : calculator.dataset.unit || 'visit';
+  const visitRates = { 30: 25, 45: 35, 60: 45, 120: 55, 240: 65, 360: 75, 480: 85, 600: 95, 720: 105 };
 
   function button(className, label) {
     const control = document.createElement('button');
