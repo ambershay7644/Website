@@ -64,6 +64,10 @@
       }
     };
   }
+  // The live total below replaces the preset overnight totals.
+  if (overnight) calculator.querySelectorAll('.total .amount').forEach(preset => preset.remove());
+  // These choices need this script to add them to the total.
+  calculator.querySelectorAll('.js-only').forEach(row => { row.hidden = false; });
   const pets = counter('pet');
   const units = counter(unit, unitLabel);
   const amount = document.createElement('span');
@@ -77,16 +81,20 @@
     return Number(calculator.querySelector('input[name="' + name + '"]:checked').value);
   }
   function update() {
-    const expanded = pets.expanded || units.expanded;
+    const expanded = overnight || pets.expanded || units.expanded;
     calculator.classList.toggle('extended-estimate', expanded);
     if (!expanded) return;
     const quantity = units.value;
     const base = overnight ? 55 : visitRates[selected('mins')];
-    const price = base + (pets.value - 1) * (overnight ? 10 : 5);
-    breakdown.textContent = '$' + price + ' × ' + quantity + ' ' + unitLabel + (quantity === 1 ? '' : 's');
-    total.textContent = '$' + (price * quantity);
+    const price = base + (pets.value - 1) * (overnight ? 10 : 5) + (overnight ? selected('small') * 5 : 0);
+    // Home at 5 PM or later: the last day is charged like one more night.
+    const late = overnight && selected('late') ? price : 0;
+    breakdown.textContent = '$' + price + ' × ' + quantity + ' ' + unitLabel + (quantity === 1 ? '' : 's') +
+      (late ? ' + $' + late + ' last day' : '');
+    total.textContent = '$' + (price * quantity + late);
   }
   calculator.addEventListener('change', update);
+  update();
   window.addEventListener('pageshow', () => {
     pets.restore();
     units.restore();
