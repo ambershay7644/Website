@@ -245,7 +245,7 @@ window.SITE_DATA = {
         "services": "Drop-in visits, dog walking, daycare and Pet Taxi"
       },
       {
-        "amount": "+$10 per extra pet per day",
+        "amount": "+$10 per extra pet per night",
         "services": "Overnight pet sitting"
       }
     ],
@@ -585,9 +585,9 @@ window.SITE_DATA = {
       "featured": true,
       "price": "$55",
       "priceNote": "Starting at",
-      "priceUnit": "per day",
+      "priceUnit": "per night",
       "extraPet": "+$10",
-      "extraPetLabel": "per extra pet per day",
+      "extraPetLabel": "per extra pet per night",
       "descriptionEmphasis": "",
       "description": "One-on-one overnight care in your pet's own home—plus mail, plants, and garbage looked after.",
       "descriptionLong": "Your pet deserves more than just a sitter, they deserve someone who truly cares. My overnight pet sitting service allows your pet to stay in the comfort of their own home while receiving personalized, one-on-one care tailored to their unique routine and needs. From evening cuddles to morning potty breaks, I'll make sure they feel safe, loved, and cared for every step of the way, so you can enjoy your time away with peace of mind. While I'm there, I'm also happy to help around the house—bringing in the mail, watering plants, and taking out the garbage—so you come home to a happy pet and a cared-for home.",

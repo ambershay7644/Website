@@ -3,6 +3,7 @@
   const calculator = document.getElementById('cost');
   const overnight = !!calculator.querySelector('[name="days"]');
   const unit = overnight ? 'day' : 'visit';
+  const unitLabel = overnight ? 'night' : 'visit';
   const visitRates = { 30: 25, 45: 35, 60: 45 };
 
   function button(className, label) {
@@ -12,14 +13,14 @@
     control.setAttribute('aria-label', label);
     return control;
   }
-  function counter(noun) {
+  function counter(noun, label = noun) {
     const inputs = calculator.querySelectorAll('input[name="' + noun + 's"]');
     const last = inputs[inputs.length - 1];
     const limit = Number(last.value);
     const row = last.closest('.choices');
-    const largerLabel = 'More than ' + limit + ' ' + noun + 's, select ' + (limit + 1);
+    const largerLabel = 'More than ' + limit + ' ' + label + 's, select ' + (limit + 1);
     const add = button(noun + '-add', largerLabel);
-    const remove = button(noun + '-remove', 'Remove one ' + noun);
+    const remove = button(noun + '-remove', 'Remove one ' + label);
     const count = document.createElement('output');
     let extended = 0;
 
@@ -34,10 +35,10 @@
         inputs.forEach(input => { input.checked = false; });
         row.classList.add('expanded');
         count.hidden = remove.hidden = false;
-        add.setAttribute('aria-label', 'Add one ' + noun);
+        add.setAttribute('aria-label', 'Add one ' + label);
       }
       extended = (extended || limit) + 1;
-      count.value = extended + ' ' + noun + 's';
+      count.value = extended + ' ' + label + 's';
       update();
     });
     remove.addEventListener('click', () => {
@@ -49,7 +50,7 @@
         last.checked = true;
         last.focus({ preventScroll: true });
       } else {
-        count.value = extended + ' ' + noun + 's';
+        count.value = extended + ' ' + label + 's';
       }
       update();
     });
@@ -64,7 +65,7 @@
     };
   }
   const pets = counter('pet');
-  const units = counter(unit);
+  const units = counter(unit, unitLabel);
   const amount = document.createElement('span');
   const breakdown = document.createElement('span');
   const total = document.createElement('b');
@@ -82,7 +83,7 @@
     const quantity = units.value;
     const base = overnight ? 55 : visitRates[selected('mins')];
     const price = base + (pets.value - 1) * (overnight ? 10 : 5);
-    breakdown.textContent = '$' + price + ' × ' + quantity + ' ' + unit + (quantity === 1 ? '' : 's');
+    breakdown.textContent = '$' + price + ' × ' + quantity + ' ' + unitLabel + (quantity === 1 ? '' : 's');
     total.textContent = '$' + (price * quantity);
   }
   calculator.addEventListener('change', update);
