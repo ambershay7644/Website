@@ -2797,6 +2797,20 @@ body[data-page="home"] #services h2::after,
 .svc:nth-child(even) .svc-extra {
   background: #ffffff;
 }
+#svc-overnight .svc-head-extra {
+  max-width: 7.25em;
+  white-space: normal;
+  text-wrap: balance;
+}
+@media (max-width: 405px) {
+  #svc-overnight .svc-head {
+    gap: 0.5rem;
+    padding-inline: 0.7rem;
+  }
+  #svc-overnight .svc-head-name {
+    font-size: 1.2rem;
+  }
+}
 .svc-head-price .svc-head-extra {
   display: block;
   font-size: 0.72rem;

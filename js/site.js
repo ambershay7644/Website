@@ -324,6 +324,7 @@
     check();
   }
 
+  var OVERNIGHT_RATES_LINK = '<div class="weekly-ask"><a href="overnight-pet-sitting.html">See overnight rates</a></div>';
   var DROP_IN_RATES_LINK = '<div class="weekly-ask"><a href="drop-in-visits.html">See drop-in rates</a></div>';
   var WALK_RATES_LINK = '<p class="weekly-ask"><a href="dog-walking.html">See dog walking rates</a></p>';
 
@@ -622,6 +623,7 @@
           ? emphasis + "<p>" + esc(desc) + "</p>"
           : "<p>" + esc(desc) + "</p>") +
       btn +
+      (s.id === "overnight" ? OVERNIGHT_RATES_LINK : "") +
       (s.id === "dropin" ? DROP_IN_RATES_LINK : "") +
       "</article>"
     );
@@ -707,7 +709,7 @@
           "</b>" +
           unit +
           (s.extraPet
-            ? '<span class="svc-head-extra">' + esc(s.extraPet) + " " + esc(p.extraPetShort || "extra pet") + "</span>"
+            ? '<span class="svc-head-extra">' + esc(s.extraPet) + " " + esc(s.extraPetLabel || p.extraPetShort || "extra pet") + "</span>"
             : "") +
           '</span><span class="svc-chev" aria-hidden="true"></span></button></h3>' +
           '<div class="svc-body" id="svc-body-' +
@@ -728,7 +730,7 @@
           esc(s.name) +
           "</h3>" +
           (s.extraPet
-            ? '<p class="svc-extra">' + esc(s.extraPet) + " " + esc(p.extraPetLabel || "per extra pet") + "</p>"
+            ? '<p class="svc-extra">' + esc(s.extraPet) + " " + esc(s.extraPetLabel || p.extraPetLabel || "per extra pet") + "</p>"
             : "") +
           (pts ? '<ul class="svc-points">' + pts + "</ul>" : "") +
           (pts && s.descriptionLong
@@ -746,6 +748,7 @@
           esc(s.button || "View Availability") +
           "</a>" +
           (s.id === "walking" ? WALK_RATES_LINK : "") +
+          (s.id === "overnight" ? OVERNIGHT_RATES_LINK : "") +
           (s.id === "dropin" ? DROP_IN_RATES_LINK : "") +
           "</div></div></article>"
         );
@@ -1059,6 +1062,7 @@
             "</b>" +
             (s.priceUnit ? "<span>" + esc(s.priceUnit) + "</span>" : "") +
             '</span><span class="home-svc-go" aria-hidden="true">›</span></a>' +
+            (s.id === "overnight" ? '<div class="weekly-ask" style="text-align:center;margin:0"><a href="overnight-pet-sitting.html" style="display:inline-block;padding:0.4rem 0.8rem">See overnight rates</a></div>' : "") +
             (s.id === "dropin" ? '<div class="weekly-ask" style="text-align:center;margin:0"><a href="drop-in-visits.html" style="display:inline-block;padding:0.4rem 0.8rem">See drop-in rates</a></div>' : "")
           );
         })
