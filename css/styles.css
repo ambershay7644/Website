@@ -5594,3 +5594,35 @@ body[data-page="home"] #weekly-walks .weekly-ask a {
   .service-faq h3 { font-size: 1.5rem; padding: 10px; }
   .service-faq summary { min-height: 56px; padding: 9px 0; }
 }
+
+/* Home with five featured services: one row of five on wide screens, three then two centred on small laptops, and on tablets the fifth sits centred under the two pairs */
+@media (min-width: 1200px) {
+  body[data-page="home"] #services .price-grid-five {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.9rem;
+  }
+  /* narrower cards: show the whole description instead of cutting it at three lines */
+  body[data-page="home"] #services .price-grid-five .price-card-compact p {
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
+  }
+}
+@media (min-width: 1001px) and (max-width: 1199px) {
+  body[data-page="home"] #services .price-grid-five {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  body[data-page="home"] #services .price-grid-five > article {
+    grid-column: span 2;
+  }
+  body[data-page="home"] #services .price-grid-five > article:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  body[data-page="home"] #services .price-grid-five > article:last-child {
+    grid-column: 1 / -1;
+    width: calc(50% - 0.575rem);
+    justify-self: center;
+  }
+}

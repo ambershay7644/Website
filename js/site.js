@@ -1066,7 +1066,8 @@
             (s.priceUnit ? "<span>" + esc(s.priceUnit) + "</span>" : "") +
             '</span><span class="home-svc-go" aria-hidden="true">›</span></a>' +
             (s.id === "overnight" ? '<div class="weekly-ask" style="text-align:center;margin:0"><a href="overnight-pet-sitting.html" style="display:inline-block;padding:0.4rem 0.8rem">See overnight rates</a></div>' : "") +
-            (s.id === "dropin" ? '<div class="weekly-ask" style="text-align:center;margin:0"><a href="drop-in-visits.html" style="display:inline-block;padding:0.4rem 0.8rem">See drop-in rates</a></div>' : "")
+            (s.id === "dropin" ? '<div class="weekly-ask" style="text-align:center;margin:0"><a href="drop-in-visits.html" style="display:inline-block;padding:0.4rem 0.8rem">See drop-in rates</a></div>' : "") +
+            (s.id === "extended-day" ? '<div class="weekly-ask" style="text-align:center;margin:0"><a href="in-home-pet-daycare.html" style="display:inline-block;padding:0.4rem 0.8rem">See daycare rates</a></div>' : "")
           );
         })
         .join("") +
@@ -1149,7 +1150,9 @@
       esc(h.servicesTitle) +
       '</h2><p class="lead">' +
       esc(h.servicesLead) +
-      '</p><div class="price-grid price-grid-featured">' +
+      '</p><div class="price-grid price-grid-featured' +
+      (featured.length === 5 ? " price-grid-five" : "") +
+      '">' +
       servicesHtml +
       "</div>" +
       homeServiceRows(featured) +

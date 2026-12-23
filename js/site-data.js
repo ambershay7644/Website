@@ -642,7 +642,7 @@ window.SITE_DATA = {
     {
       "id": "extended-day",
       "name": "Extended In-Home Pet Daycare",
-      "featured": false,
+      "featured": true,
       "price": "$55",
       "priceNote": "Starting at",
       "priceUnit": "",
