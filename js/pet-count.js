@@ -1,12 +1,9 @@
 // Keep the original one-tap estimates available even without JavaScript.
 (() => {
   const calculator = document.getElementById('cost');
-  const six = calculator.querySelector('#pets6');
-  const row = six.closest('.choices');
   const overnight = !!calculator.querySelector('[name="days"]');
+  const unit = overnight ? 'day' : 'visit';
   const visitRates = { 30: 25, 45: 35, 60: 45 };
-  const largerLabel = 'More than six pets, select seven';
-  let extra = 0;
 
   function button(className, label) {
     const control = document.createElement('button');
@@ -15,58 +12,83 @@
     control.setAttribute('aria-label', label);
     return control;
   }
-  const add = button('pet-add', largerLabel);
-  const remove = button('pet-remove', 'Remove one pet');
-  const count = document.createElement('output');
+  function counter(noun) {
+    const inputs = calculator.querySelectorAll('input[name="' + noun + 's"]');
+    const last = inputs[inputs.length - 1];
+    const limit = Number(last.value);
+    const row = last.closest('.choices');
+    const largerLabel = 'More than ' + limit + ' ' + noun + 's, select ' + (limit + 1);
+    const add = button(noun + '-add', largerLabel);
+    const remove = button(noun + '-remove', 'Remove one ' + noun);
+    const count = document.createElement('output');
+    let extended = 0;
+
+    count.hidden = remove.hidden = true;
+    row.classList.add('count-row', noun + '-count');
+    row.style.setProperty('--columns', inputs.length + 1);
+    row.append(remove, count, add);
+
+    add.addEventListener('click', () => {
+      if (!extended) {
+        // Clear this row's preset so the original table won't show a second total.
+        inputs.forEach(input => { input.checked = false; });
+        row.classList.add('expanded');
+        count.hidden = remove.hidden = false;
+        add.setAttribute('aria-label', 'Add one ' + noun);
+      }
+      extended = (extended || limit) + 1;
+      count.value = extended + ' ' + noun + 's';
+      update();
+    });
+    remove.addEventListener('click', () => {
+      if (--extended === limit) {
+        extended = 0;
+        count.hidden = remove.hidden = true;
+        add.setAttribute('aria-label', largerLabel);
+        row.classList.remove('expanded');
+        last.checked = true;
+        last.focus({ preventScroll: true });
+      } else {
+        count.value = extended + ' ' + noun + 's';
+      }
+      update();
+    });
+    return {
+      get expanded() { return extended > 0; },
+      get value() { return extended || selected(noun + 's'); },
+      restore() {
+        // A browser may restore radio selections independently of the counters.
+        if (extended) inputs.forEach(input => { input.checked = false; });
+        else if (!row.querySelector('input:checked')) row.querySelector('[checked]').checked = true;
+      }
+    };
+  }
+  const pets = counter('pet');
+  const units = counter(unit);
   const amount = document.createElement('span');
   const breakdown = document.createElement('span');
   const total = document.createElement('b');
   amount.className = 'amount pet-total';
   amount.append(breakdown, total);
   calculator.querySelector('.total').append(amount);
-  count.hidden = remove.hidden = true;
-  row.classList.add('pet-count');
-  row.append(remove, count, add);
 
   function selected(name) {
     return Number(calculator.querySelector('input[name="' + name + '"]:checked').value);
   }
   function update() {
-    if (!extra) return;
-    const pets = 6 + extra;
-    const units = selected(overnight ? 'days' : 'visits');
-    const unit = overnight ? 'day' : 'visit';
+    const expanded = pets.expanded || units.expanded;
+    calculator.classList.toggle('extended-estimate', expanded);
+    if (!expanded) return;
+    const quantity = units.value;
     const base = overnight ? 55 : visitRates[selected('mins')];
-    const price = base + (pets - 1) * (overnight ? 10 : 5);
-    count.value = pets + ' pets';
-    breakdown.textContent = '$' + price + ' × ' + units + ' ' + unit + (units === 1 ? '' : 's');
-    total.textContent = '$' + (price * units);
+    const price = base + (pets.value - 1) * (overnight ? 10 : 5);
+    breakdown.textContent = '$' + price + ' × ' + quantity + ' ' + unit + (quantity === 1 ? '' : 's');
+    total.textContent = '$' + (price * quantity);
   }
-  add.addEventListener('click', () => {
-    if (!extra) {
-      // Deselect the preset so the original price table does not also show a total.
-      row.querySelectorAll('input').forEach(input => { input.checked = false; });
-      calculator.classList.add('more-pets');
-      count.hidden = remove.hidden = false;
-      add.setAttribute('aria-label', 'Add one pet');
-    }
-    extra++;
-    update();
-  });
-  remove.addEventListener('click', () => {
-    if (--extra > 0) {
-      update();
-      return;
-    }
-    count.hidden = remove.hidden = true;
-    add.setAttribute('aria-label', largerLabel);
-    calculator.classList.remove('more-pets');
-    six.checked = true;
-    six.focus({ preventScroll: true });
-  });
   calculator.addEventListener('change', update);
   window.addEventListener('pageshow', () => {
-    if (extra) update();
-    else if (!row.querySelector('input:checked')) row.querySelector('input').checked = true;
+    pets.restore();
+    units.restore();
+    update();
   });
 })();
