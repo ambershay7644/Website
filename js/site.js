@@ -627,6 +627,7 @@
       (s.id === "overnight" ? OVERNIGHT_RATES_LINK : "") +
       (s.id === "dropin" ? DROP_IN_RATES_LINK : "") +
       (s.id === "extended-day" ? DAYCARE_RATES_LINK : "") +
+      (s.id === "walking" ? '<div class="weekly-ask"><a href="dog-walking.html">See dog walking rates</a></div>' : "") +
       "</article>"
     );
   }
@@ -1067,7 +1068,8 @@
             '</span><span class="home-svc-go" aria-hidden="true">›</span></a>' +
             (s.id === "overnight" ? '<div class="weekly-ask" style="text-align:center;margin:0"><a href="overnight-pet-sitting.html" style="display:inline-block;padding:0.4rem 0.8rem">See overnight rates</a></div>' : "") +
             (s.id === "dropin" ? '<div class="weekly-ask" style="text-align:center;margin:0"><a href="drop-in-visits.html" style="display:inline-block;padding:0.4rem 0.8rem">See drop-in rates</a></div>' : "") +
-            (s.id === "extended-day" ? '<div class="weekly-ask" style="text-align:center;margin:0"><a href="in-home-pet-daycare.html" style="display:inline-block;padding:0.4rem 0.8rem">See daycare rates</a></div>' : "")
+            (s.id === "extended-day" ? '<div class="weekly-ask" style="text-align:center;margin:0"><a href="in-home-pet-daycare.html" style="display:inline-block;padding:0.4rem 0.8rem">See daycare rates</a></div>' : "") +
+            (s.id === "walking" ? '<div class="weekly-ask" style="text-align:center;margin:0"><a href="dog-walking.html" style="display:inline-block;padding:0.4rem 0.8rem">See dog walking rates</a></div>' : "")
           );
         })
         .join("") +
