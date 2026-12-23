@@ -1,0 +1,47 @@
+.choices.pet-count {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.pet-count button {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: 0;
+  border-radius: 13px;
+  border: 1px solid var(--violet);
+  color: var(--violet);
+  background: var(--lilac);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.pet-count button:hover { background: var(--violet); color: white; }
+.pet-count button:focus-visible { outline: 3px solid #ac73d6; outline-offset: 3px; }
+.pet-count button::before, .pet-count .pet-add::after {
+  content: "";
+  grid-area: 1 / 1;
+  height: 2px;
+  width: 14px;
+  border-radius: 1px;
+  background: currentColor;
+}
+.pet-count .pet-add::after { transform: rotate(90deg); }
+.pet-count output {
+  grid-column: span 5;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 800;
+  border-radius: 13px;
+  color: white;
+  background: var(--violet);
+}
+.pet-count > * { min-height: 44px; }
+.pet-count label span { height: 100%; }
+.pet-count [hidden], .more-pets .pet-count label,
+.more-pets .total .amount:not(.pet-total), .more-pets .total .fallback {
+  display: none;
+}
+.more-pets .total .pet-total { display: flex; }
+@media (forced-colors: active) {
+  .pet-count button::before, .pet-count .pet-add::after { background: ButtonText; }
+}
