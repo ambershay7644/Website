@@ -329,6 +329,7 @@
   var DAYCARE_RATES_LINK = '<div class="weekly-ask"><a href="in-home-pet-daycare.html">See daycare rates</a></div>';
   var DROP_IN_RATES_LINK = '<div class="weekly-ask"><a href="drop-in-visits.html">See drop-in rates</a></div>';
   var WALK_RATES_LINK = '<p class="weekly-ask"><a href="dog-walking.html">See dog walking rates</a></p>';
+  var BATH_RATES_LINK = '<p class="weekly-ask"><a href="dog-baths.html">See dog bath rates</a></p>';
 
   /** Home section for recurring weekly dog walks */
   function weeklySection(h, biz) {
@@ -753,6 +754,7 @@
           esc(s.button || "View Availability") +
           "</a>" +
           (s.id === "walking" ? WALK_RATES_LINK : "") +
+          (s.id === "baths" ? BATH_RATES_LINK : "") +
           (s.id === "overnight" ? OVERNIGHT_RATES_LINK : "") +
           (s.id === "dropin" ? DROP_IN_RATES_LINK : "") +
           (s.id === "extended-day" ? DAYCARE_RATES_LINK : "") +
